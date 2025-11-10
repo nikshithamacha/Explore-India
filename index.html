@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incredible India: Unity in Diversity</title>
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'india-saffron': '#FF9933', /* Saffron/Kesari: Courage and Sacrifice */
+                        'india-green': '#138808',   /* India Green: Faith and Chivalry */
+                        'india-blue': '#000080',    /* Navy Blue: Ashoka Chakra */
+                        'india-white': '#F5F5F5',   /* Off-White Base */
+                        'india-dark': '#1F2937',    /* Text Color */
+                    }
+                }
+            }
+        }
+    // Utility: reverse-geocode from lat/lon to state
+    async function getStateForCoordinates(lat, lon) {
+      try {
+        const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`;
+        const resp = await fetch(url);
+        const data = await resp.json();
+        const state = data.address.state || data.address.region || null;
+        return state;
+      } catch (err) {
+        console.error("Error reverse-geocoding:", err);
+        return null;
+      }
+    }
+
+    // Main logic
+    async function redirectBasedOnState() {
+        console.log("started")
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(async position => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          console.log("Coordinates:", lat, lon);
+
+          const state = await getStateForCoordinates(lat, lon);
+          console.log("Detected state:", state);
+
+          if (state) {
+            console.log("state ="+state)
+            switch (state.toLowerCase()) {
+              case "telangana":
+                window.location.href = "telangana.html";
+                break;
+              case "andhra pradesh":
+                window.location.href = "andhrapradesh.html";
+                break;
+              case "maharashtra":
+                window.location.href = "maharashtra.html";
+                break;
+              case "kerala":
+                window.location.href = "kerala.html";
+                break;
+              case "west bengal":
+                window.location.href = "westbengal.html";
+                break;
+              default:
+                window.location.href = "index.html";
+            }
+          } else {
+            // fallback if state couldn’t be determined
+            window.location.href = "index.html";
+          }
+
+        }, error => {
+          console.error("Geolocation error:", error);
+          window.location.href = "index.html";
+        });
+      } else {
+        console.error("Geolocation not supported");
+        window.location.href = "index.html";
+      }
+    }
+
+    // Trigger on load
+    redirectBasedOnState();
+  </script>
+</head>
+<body class="bg-india-white text-india-dark">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 shadow-lg bg-white border-b-4 border-india-saffron">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo/Brand -->
+                <a href="#home" class="flex-shrink-0 flex items-center">
+                    <span class="text-3xl font-extrabold text-india-saffron tracking-tight">I</span>
+                    <span class="text-xl font-semibold text-india-dark ml-1">NDIA</span>
+                    <!-- Ashoka Chakra Icon (Inline SVG) -->
+                    <svg class="ml-2 h-6 w-6 text-india-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 2v20M2 12h20M4.21 4.21l15.58 15.58M4.21 19.79l15.58-15.58" opacity="0"/>
+                        <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                        <!-- 24 spokes -->
+                        <line x1="12" y1="2" x2="12" y2="4"/> <line x1="12" y1="20" x2="12" y2="22"/>
+                        <line x1="22" y1="12" x2="20" y2="12"/> <line x1="2" y1="12" x2="4" y2="12"/>
+                        <line x1="19.07" y1="4.93" x2="17.65" y2="6.35"/> <line x1="4.93" y1="19.07" x2="6.35" y2="17.65"/>
+                        <line x1="19.07" y1="19.07" x2="17.65" y2="17.65"/> <line x1="4.93" y1="4.93" x2="6.35" y2="6.35"/>
+                        <!-- Adding remaining spokes through rotation visualization -->
+                        <path d="M16.5 7.5l-9 9m9 0l-9-9" opacity="0"/>
+                    </svg>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-6">
+                        <a href="#diversity" class="text-india-dark hover:text-india-saffron px-3 py-2 rounded-md text-sm font-medium transition duration-150">Diversity</a>
+                        <a href="#states" class="text-india-dark hover:text-india-saffron px-3 py-2 rounded-md text-sm font-medium transition duration-150">Featured States</a>
+                        <a href="#history" class="text-india-dark hover:text-india-saffron px-3 py-2 rounded-md text-sm font-medium transition duration-150">Heritage</a>
+                        <a href="#explore" class="bg-india-green hover:bg-green-700 text-white px-4 py-2 rounded-full text-sm font-bold shadow-xl transition duration-300">Start Your Journey</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button (Hamburger) -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-india-dark hover:text-india-saffron focus:outline-none focus:ring-2 focus:ring-inset focus:ring-india-saffron transition duration-150" aria-controls="mobile-menu" aria-expanded="false">
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div class="md:hidden hidden bg-white shadow-xl" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#diversity" class="text-india-dark hover:bg-india-saffron/20 block px-3 py-2 rounded-md text-base font-medium transition duration-150">Diversity</a>
+                <a href="#states" class="text-india-dark hover:bg-india-saffron/20 block px-3 py-2 rounded-md text-base font-medium transition duration-150">Featured States</a>
+                <a href="#history" class="text-india-dark hover:bg-india-saffron/20 block px-3 py-2 rounded-md text-base font-medium transition duration-150">Heritage</a>
+                <a href="#explore" class="bg-india-green text-white block px-3 py-2 rounded-md text-base font-bold mt-2 text-center transition duration-300">Start Your Journey</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="home" class="relative bg-india-dark bg-cover bg-center h-[90vh] flex items-center justify-center" style="background-image: url('https://placehold.co/1200x800/138808/FF9933?text=India+Monument+Mix');">
+            <!-- Overlay for visual effect -->
+            <div class="absolute inset-0 bg-india-dark opacity-70"></div>
+            <div class="relative z-10 text-center px-4">
+                <h1 class="text-4xl sm:text-8xl font-black text-white leading-snug drop-shadow-2xl">
+                    नमस्ते, Incredible India
+                </h1>
+                <h2 class="mt-4 text-2xl sm:text-4xl font-light text-india-saffron drop-shadow-md">
+                    The Cradle of Civilization. The Land of a Billion Colors.
+                </h2>
+                <a href="#diversity" class="mt-8 inline-block px-12 py-4 text-lg font-bold text-white bg-india-blue rounded-full shadow-2xl hover:bg-blue-900 transform hover:scale-105 transition duration-300 ease-in-out">
+                    Explore Unity in Diversity
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Diversity Section -->
+        <section id="diversity" class="py-16 md:py-24 bg-india-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-india-saffron font-semibold uppercase text-sm">Culture & Identity</span>
+                    <h2 class="text-4xl font-bold text-india-dark mt-2">✨ A Mosaic of Languages and Faiths</h2>
+                    <p class="mt-4 text-gray-600 max-w-3xl mx-auto">
+                        India is defined by its staggering diversity, with thousands of languages and every major religion coexisting within its borders.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Feature 1: Languages -->
+                    <div class="bg-white rounded-xl shadow-xl p-6 border-b-4 border-india-green hover:shadow-2xl transition duration-300">
+                        <div class="text-5xl text-india-green mb-3">🗣️</div>
+                        <h3 class="text-xl font-bold text-india-dark">22 Official Languages</h3>
+                        <p class="mt-2 text-gray-700">From Hindi and Bengali to Tamil and Punjabi, India’s linguistic map is one of the most complex and fascinating in the world.</p>
+                    </div>
+
+                    <!-- Feature 2: Religions -->
+                    <div class="bg-white rounded-xl shadow-xl p-6 border-b-4 border-india-saffron hover:shadow-2xl transition duration-300">
+                        <div class="text-5xl text-india-saffron mb-3">🕌</div>
+                        <h3 class="text-xl font-bold text-india-dark">Birthplace of Four Faiths</h3>
+                        <p class="mt-2 text-gray-700">Hinduism, Buddhism, Jainism, and Sikhism originated here, and Islam and Christianity have ancient roots.</p>
+                    </div>
+
+                    <!-- Feature 3: Festivals -->
+                    <div class="bg-white rounded-xl shadow-xl p-6 border-b-4 border-india-blue hover:shadow-2xl transition duration-300">
+                        <div class="text-5xl text-india-blue mb-3">🎉</div>
+                        <h3 class="text-xl font-bold text-india-dark">Endless Celebrations</h3>
+                        <p class="mt-2 text-gray-700">Every season brings major festivals—Diwali, Eid, Christmas, and Holi—celebrated nationwide with regional variations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Featured States Showcase -->
+        <section id="states" class="py-16 md:py-24 bg-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-india-blue font-semibold uppercase text-sm">Regional Highlights</span>
+                    <h2 class="text-4xl font-bold text-india-dark mt-2">🗺️ Explore Our Featured States</h2>
+                    <p class="mt-4 text-gray-600 max-w-3xl mx-auto">
+                        Discover the unique identity and key attractions of two diverse regions of India.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <!-- State Card 1: West Bengal -->
+                    <div class="bg-white rounded-xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition duration-500 border-l-8 border-india-saffron">
+                        <div class="md:flex">
+                            <div class="md:flex-shrink-0">
+                                <img class="h-48 w-full object-cover md:w-48" src="https://placehold.co/600x400/FF9933/1F2937?text=Bengal+Art" alt="West Bengal Art and Culture">
+                            </div>
+                            <div class="p-8">
+                                <div class="uppercase tracking-wide text-sm text-india-saffron font-bold">West Bengal</div>
+                                <h3 class="block mt-1 text-2xl leading-tight font-bold text-india-dark">The Land of Renaissance</h3>
+                                <p class="mt-2 text-gray-700">The cultural capital of India, known for the intellectual hub of Kolkata, the iconic Durga Puja festival, and the majestic Royal Bengal Tigers of the Sunderbans.</p>
+                                <a href="#" class="mt-4 inline-block text-sm font-semibold text-india-blue hover:text-india-saffron">Read More →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- State Card 2: Punjab -->
+                    <div class="bg-white rounded-xl shadow-2xl overflow-hidden transform hover:scale-[1.02] transition duration-500 border-l-8 border-india-green">
+                        <div class="md:flex">
+                            <div class="md:flex-shrink-0">
+                                <img class="h-48 w-full object-cover md:w-48" src="https://placehold.co/600x400/138808/F5F5F5?text=Punjab+Harvest" alt="Punjab Fields and Agriculture">
+                            </div>
+                            <div class="p-8">
+                                <div class="uppercase tracking-wide text-sm text-india-green font-bold">Punjab</div>
+                                <h3 class="block mt-1 text-2xl leading-tight font-bold text-india-dark">The Spiritual Heartland</h3>
+                                <p class="mt-2 text-gray-700">The Bread Basket of India, famous for the revered Golden Temple (Harmandir Sahib), the high-energy Bhangra dance, and warm hospitality.</p>
+                                <a href="#" class="mt-4 inline-block text-sm font-semibold text-india-blue hover:text-india-green">Read More →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Historical Heritage -->
+        <section id="history" class="py-16 md:py-24 bg-india-dark text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-india-green font-semibold uppercase text-sm">Timeless Legacy</span>
+                    <h2 class="text-4xl font-bold text-white mt-2">🏛️ 5,000 Years of Civilization</h2>
+                    <p class="mt-4 text-gray-300 max-w-3xl mx-auto">
+                        India’s history spans from ancient river valley civilizations to vast empires and a hard-won democratic independence.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <!-- Pillar 1: Indus Valley -->
+                    <div class="p-6 bg-india-dark/90 rounded-xl shadow-xl border-t-4 border-india-saffron">
+                        <div class="text-5xl text-india-saffron mb-3">🗿</div>
+                        <h3 class="text-xl font-bold">Ancient Roots</h3>
+                        <p class="mt-2 text-gray-400">Home to the Indus Valley Civilization (3300–1300 BCE), one of the world's earliest urban cultures, with sophisticated city planning.</p>
+                    </div>
+
+                    <!-- Pillar 2: Empires -->
+                    <div class="p-6 bg-india-dark/90 rounded-xl shadow-xl border-t-4 border-india-green">
+                        <div class="text-5xl text-india-green mb-3">👑</div>
+                        <h3 class="text-xl font-bold">Imperial Grandeur</h3>
+                        <p class="mt-2 text-gray-400">Witness the legacy of great empires, including the Mauryas, Guptas, and Mughals, which left behind monuments like the Taj Mahal.</p>
+                    </div>
+
+                    <!-- Pillar 3: Democracy -->
+                    <div class="p-6 bg-india-dark/90 rounded-xl shadow-xl border-t-4 border-india-blue">
+                        <div class="text-5xl text-india-blue mb-3">🗳️</div>
+                        <h3 class="text-xl font-bold">Modern Nation</h3>
+                        <p class="mt-2 text-gray-400">A vibrant, sovereign, socialist, secular, democratic republic, established in 1947 after a non-violent struggle for freedom.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action/Explore Section -->
+        <section id="explore" class="py-16 bg-india-saffron">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold text-india-dark">Come, Experience India</h2>
+                <p class="mt-3 text-xl text-india-dark/90">Your journey through history, culture, and nature begins here.</p>
+                <a href="#" class="mt-6 inline-block px-12 py-4 text-lg font-bold text-white bg-india-blue rounded-full shadow-lg hover:bg-india-dark transform hover:scale-105 transition duration-300 ease-in-out">
+                    Start Planning
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-india-dark text-india-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm">&copy; <span id="current-year-in"></span> Incredible India. Satyameva Jayate.</p>
+            <div class="mt-4 space-x-4 text-sm">
+                <a href="#" class="hover:text-india-saffron transition duration-150">Monuments</a>
+                <a href="#" class="hover:text-india-saffron transition duration-150">Cuisine Map</a>
+                <a href="#" class="hover:text-india-saffron transition duration-150">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu and Year -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcons = mobileMenuButton.querySelectorAll('svg');
+
+            // 1. Toggle Mobile Menu
+            mobileMenuButton.addEventListener('click', () => {
+                const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true' || false;
+
+                // Toggle state
+                mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+
+                // Toggle visibility
+                if (isExpanded) {
+                    mobileMenu.classList.add('hidden');
+                    menuIcons[0].classList.remove('hidden'); // Show menu icon
+                    menuIcons[1].classList.add('hidden'); // Hide X icon
+                } else {
+                    mobileMenu.classList.remove('hidden');
+                    menuIcons[0].classList.add('hidden'); // Hide menu icon
+                    menuIcons[1].classList.remove('hidden'); // Show X icon
+                }
+            });
+
+            // Close mobile menu when a link is clicked
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuButton.setAttribute('aria-expanded', 'false');
+                    menuIcons[0].classList.remove('hidden');
+                    menuIcons[1].classList.add('hidden');
+                });
+            });
+
+            // 2. Set Current Year in Footer
+            const currentYearElement = document.getElementById('current-year-in');
+            if (currentYearElement) {
+                currentYearElement.textContent = new Date().getFullYear();
+            }
+        });
+    </script>
+</body>
+</html>

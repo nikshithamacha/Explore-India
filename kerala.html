@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala: God's Own Country - Backwaters, Spices, and Culture</title>
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar styling for aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #006400; /* KL Primary Green */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #004d00;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'kl-green': '#006400', // Dark Forest Green (Primary: Nature/Backwaters)
+                        'kl-gold': '#FFD700', // Rich Gold (Accent: Tradition/Festivals)
+                        'kl-offwhite': '#F9F9F9', // Off-White (Clean background)
+                        'kl-dark': '#212121', // Dark text color
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-kl-offwhite text-kl-dark">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 shadow-lg bg-kl-offwhite/95 backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo/Brand -->
+                <a href="#home" class="flex-shrink-0 flex items-center">
+                    <span class="text-3xl font-extrabold text-kl-gold tracking-tight">K</span>
+                    <span class="text-xl font-semibold text-kl-dark ml-1">ERALA</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-6">
+                        <a href="#nature" class="text-gray-600 hover:text-kl-green px-3 py-2 rounded-md text-sm font-medium transition duration-150">Backwaters</a>
+                        <a href="#culture" class="text-gray-600 hover:text-kl-green px-3 py-2 rounded-md text-sm font-medium transition duration-150">Ayurveda & Arts</a>
+                        <a href="#economy" class="text-gray-600 hover:text-kl-green px-3 py-2 rounded-md text-sm font-medium transition duration-150">Spices & Trade</a>
+                        <a href="#contact" class="bg-kl-green hover:bg-green-700 text-white px-4 py-2 rounded-full text-sm font-medium shadow-md transition duration-300">Explore Now</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-500 hover:text-kl-green hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-kl-green transition duration-150" aria-controls="mobile-menu" aria-expanded="false">
+                        <!-- Heroicon name: menu -->
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                        <!-- Heroicon name: x -->
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#nature" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium transition duration-150">Backwaters</a>
+                <a href="#culture" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium transition duration-150">Ayurveda & Arts</a>
+                <a href="#economy" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium transition duration-150">Spices & Trade</a>
+                <a href="#contact" class="bg-kl-green text-white block px-3 py-2 rounded-md text-base font-medium mt-2 text-center transition duration-300">Explore Now</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="home" class="relative bg-cover bg-center h-[70vh] flex items-center justify-center" style="background-image: url('https://placehold.co/1200x800/006400/FFD700?text=Kerala+Backwaters+and+Houseboat');">
+            <!-- Overlay for better text readability -->
+            <div class="absolute inset-0 bg-kl-dark opacity-50"></div>
+            <div class="relative z-10 text-center px-4">
+                <h1 class="text-4xl sm:text-6xl font-extrabold text-white leading-tight drop-shadow-lg">
+                    Kerala: God's Own Country
+                </h1>
+                <p class="mt-4 text-xl sm:text-2xl text-kl-offwhite font-light drop-shadow-md max-w-2xl mx-auto">
+                    A tropical paradise defined by tranquil backwaters, rich culture, and Ayurvedic wellness.
+                </p>
+                <a href="#nature" class="mt-8 inline-block px-8 py-3 text-lg font-semibold text-kl-dark bg-kl-gold rounded-full shadow-xl hover:bg-yellow-400 transform hover:scale-105 transition duration-300 ease-in-out">
+                    Discover Tranquility
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Nature & Backwaters Section -->
+        <section id="nature" class="py-16 md:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-kl-green font-semibold uppercase text-sm">Paradise Found</span>
+                    <h2 class="text-4xl font-bold text-kl-dark mt-2">🛶 The Serene Backwaters and Lush Hills</h2>
+                    <p class="mt-4 text-gray-600 max-w-3xl mx-auto">
+                        A unique network of canals, lakes, and lagoons defining the scenic beauty of the state.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1: Backwaters -->
+                    <div class="bg-kl-offwhite rounded-xl shadow-lg overflow-hidden transform hover:scale-[1.02] transition duration-300 ease-in-out border-t-4 border-kl-green">
+                        <img src="https://placehold.co/600x400/006400/FFFFFF?text=Alleppey+Backwaters" alt="Alleppey Backwaters" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-kl-green">Alleppey Houseboats</h3>
+                            <p class="mt-2 text-gray-600">Glide through the emerald canals on a traditional Kettuvallam (houseboat).</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Beaches -->
+                    <div class="bg-kl-offwhite rounded-xl shadow-lg overflow-hidden transform hover:scale-[1.02] transition duration-300 ease-in-out border-t-4 border-kl-green">
+                        <img src="https://placehold.co/600x400/006400/FFFFFF?text=Kovalam+Beach" alt="Kovalam Beach" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-kl-green">Coastal Beauty</h3>
+                            <p class="mt-2 text-gray-600">Stunning cliff-side beaches like Varkala and the lighthouse at Kovalam offer sun and surf.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Hill Stations -->
+                    <div class="bg-kl-offwhite rounded-xl shadow-lg overflow-hidden transform hover:scale-[1.02] transition duration-300 ease-in-out border-t-4 border-kl-green">
+                        <img src="https://placehold.co/600x400/006400/FFFFFF?text=Munnar+Tea+Plantation" alt="Munnar Tea Plantations" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-kl-green">Munnar & Thekkady</h3>
+                            <p class="mt-2 text-gray-600">Rolling hills covered in tea and spice plantations within the Western Ghats.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Culture & Wellness Section -->
+        <section id="culture" class="py-16 md:py-24 bg-kl-dark text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-kl-gold font-semibold uppercase text-sm">Ancient Wisdom</span>
+                    <h2 class="text-4xl font-bold text-white mt-2">🧘 Ayurveda, Kathakali, and Tradition</h2>
+                    <p class="mt-4 text-gray-300 max-w-3xl mx-auto">
+                        Kerala is the global center for holistic wellness and the birthplace of unique performing arts.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+                    <!-- Feature 1: Ayurveda -->
+                    <div class="p-6 bg-gray-800 rounded-xl shadow-2xl transition duration-300 hover:bg-gray-700 border-b-4 border-kl-gold">
+                        <div class="text-5xl font-extrabold text-kl-gold">🌿</div>
+                        <h3 class="mt-3 text-xl font-semibold">Ayurveda</h3>
+                        <p class="mt-1 text-gray-300 text-sm">The authentic home of the 5,000-year-old traditional healing science.</p>
+                    </div>
+
+                    <!-- Feature 2: Kathakali -->
+                    <div class="p-6 bg-gray-800 rounded-xl shadow-2xl transition duration-300 hover:bg-gray-700 border-b-4 border-kl-gold">
+                        <div class="text-5xl font-extrabold text-kl-gold">🎭</div>
+                        <h3 class="mt-3 text-xl font-semibold">Kathakali</h3>
+                        <p class="mt-1 text-gray-300 text-sm">A mesmerizing classical dance-drama known for elaborate costumes and makeup.</p>
+                    </div>
+
+                    <!-- Feature 3: Onam -->
+                    <div class="p-6 bg-gray-800 rounded-xl shadow-2xl transition duration-300 hover:bg-gray-700 border-b-4 border-kl-gold">
+                        <div class="text-5xl font-extrabold text-kl-gold">🎉</div>
+                        <h3 class="mt-3 text-xl font-semibold">Festivals</h3>
+                        <p class="mt-1 text-gray-300 text-sm">Celebrate Onam with flower carpets (Pookalam) and grand feasts (Sadya).</p>
+                    </div>
+                    
+                    <!-- Feature 4: Spice Trade -->
+                    <div class="p-6 bg-gray-800 rounded-xl shadow-2xl transition duration-300 hover:bg-gray-700 border-b-4 border-kl-gold">
+                        <div class="text-5xl font-extrabold text-kl-gold">🌶️</div>
+                        <h3 class="mt-3 text-xl font-semibold">Spice Trade</h3>
+                        <p class="mt-1 text-gray-300 text-sm">Historically significant center for global pepper, cardamom, and clove export.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Economy & Innovation Section -->
+        <section id="economy" class="py-16 md:py-24 bg-kl-offwhite">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-kl-green font-semibold uppercase text-sm">Modern Foundations</span>
+                    <h2 class="text-4xl font-bold text-kl-dark mt-2">🎓 Education, Tourism, and Digital Growth</h2>
+                    <p class="mt-4 text-gray-600 max-w-3xl mx-auto">
+                        Kerala leads the way in social development, with a focus on human capital and sustainable growth.
+                    </p>
+                </div>
+
+                <!-- Economy Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    <!-- Text Block -->
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 pt-1 text-kl-green">
+                                <!-- Icon: Graduation cap -->
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0v-4"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-kl-dark">Highest Literacy Rate</h4>
+                                <p class="text-gray-600">The state boasts the highest literacy rate in India, driving skilled workforce development.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 pt-1 text-kl-green">
+                                <!-- Icon: Heartbeat -->
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-kl-dark">World-Class Healthcare</h4>
+                                <p class="text-gray-600">Known for excellent social development metrics, rivaling developed nations.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 pt-1 text-kl-green">
+                                <!-- Icon: Globe/Tourism -->
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm0 0h18M3 10h18M3 15h18M8 5v14m8-14v14"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-kl-dark">Sustainable Tourism</h4>
+                                <p class="text-gray-600">A global leader in responsible and eco-friendly tourism practices.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image/Visual -->
+                    <div class="rounded-xl shadow-2xl overflow-hidden">
+                        <img src="https://placehold.co/600x400/FFD700/006400?text=Kochi+IT+Hub" alt="Kochi IT Park" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action/Contact -->
+        <section id="contact" class="py-16 bg-kl-green">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold text-white">Plan Your Wellness Retreat in Kerala</h2>
+                <p class="mt-3 text-xl text-white/90">Find your peace and rejuvenate with authentic Ayurvedic treatments.</p>
+                <a href="#" class="mt-6 inline-block px-10 py-3 text-lg font-bold text-kl-dark bg-kl-gold rounded-full shadow-lg hover:bg-yellow-400 transform hover:scale-105 transition duration-300 ease-in-out">
+                    Book Your Backwater Stay
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-kl-dark text-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm">&copy; <span id="current-year-kl"></span> Kerala Tourism. All rights reserved.</p>
+            <div class="mt-4 space-x-4 text-sm">
+                <a href="#" class="hover:text-kl-gold transition duration-150">Privacy Policy</a>
+                <a href="#" class="hover:text-kl-gold transition duration-150">Terms of Use</a>
+                <a href="#" class="hover:text-kl-gold transition duration-150">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu and Year -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // 1. Toggle Mobile Menu
+            mobileMenuButton.addEventListener('click', () => {
+                const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true' || false;
+
+                // Toggle state
+                mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+
+                // Toggle visibility
+                if (isExpanded) {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuButton.children[0].classList.remove('hidden'); // Show menu icon
+                    mobileMenuButton.children[1].classList.add('hidden'); // Hide X icon
+                } else {
+                    mobileMenu.classList.remove('hidden');
+                    mobileMenuButton.children[0].classList.add('hidden'); // Hide menu icon
+                    mobileMenuButton.children[1].classList.remove('hidden'); // Show X icon
+                }
+            });
+
+            // Close mobile menu when a link is clicked (for smoother navigation)
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuButton.setAttribute('aria-expanded', 'false');
+                    mobileMenuButton.children[0].classList.remove('hidden');
+                    mobileMenuButton.children[1].classList.add('hidden');
+                });
+            });
+
+
+            // 2. Set Current Year in Footer
+            const currentYearElement = document.getElementById('current-year-kl');
+            if (currentYearElement) {
+                currentYearElement.textContent = new Date().getFullYear();
+            }
+        });
+    </script>
+</body>
+</html>

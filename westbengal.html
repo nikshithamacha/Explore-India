@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>West Bengal: The Cultural Capital</title>
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bn-red': '#C1272D',     /* Deep Red/Vermilion: Culture & Puja */
+                        'bn-white': '#FAF9F6',   /* Off-White/Cream: Traditional Base */
+                        'bn-gold': '#FFD700',    /* Gold Accent: Prosperity & Decoration */
+                        'bn-dark': '#171717',    /* Text Color */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bn-white text-bn-dark">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 shadow-lg bg-bn-red">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo/Brand -->
+                <a href="#home" class="flex-shrink-0 flex items-center">
+                    <span class="text-3xl font-extrabold text-bn-gold tracking-tight">W</span>
+                    <span class="text-xl font-semibold text-bn-white ml-1">est Bengal</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-6">
+                        <a href="#kolkata" class="text-bn-white hover:text-bn-gold px-3 py-2 rounded-md text-sm font-medium transition duration-150">Kolkata</a>
+                        <a href="#culture" class="text-bn-white hover:text-bn-gold px-3 py-2 rounded-md text-sm font-medium transition duration-150">Durga Puja</a>
+                        <a href="#nature" class="text-bn-white hover:text-bn-gold px-3 py-2 rounded-md text-sm font-medium transition duration-150">Sunderbans</a>
+                        <a href="#contact" class="bg-bn-gold hover:bg-yellow-500 text-bn-dark px-4 py-2 rounded-full text-sm font-bold shadow-xl transition duration-300">Explore Now</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button (Hamburger) -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-bn-white hover:text-bn-gold focus:outline-none focus:ring-2 focus:ring-inset focus:ring-bn-gold transition duration-150" aria-controls="mobile-menu" aria-expanded="false">
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div class="md:hidden hidden bg-bn-red" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#kolkata" class="text-bn-white hover:bg-bn-gold hover:text-bn-dark block px-3 py-2 rounded-md text-base font-medium transition duration-150">Kolkata</a>
+                <a href="#culture" class="text-bn-white hover:bg-bn-gold hover:text-bn-dark block px-3 py-2 rounded-md text-base font-medium transition duration-150">Durga Puja</a>
+                <a href="#nature" class="text-bn-white hover:bg-bn-gold hover:text-bn-dark block px-3 py-2 rounded-md text-base font-medium transition duration-150">Sunderbans</a>
+                <a href="#contact" class="bg-bn-gold text-bn-dark block px-3 py-2 rounded-md text-base font-bold mt-2 text-center transition duration-300">Explore Now</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="home" class="relative bg-bn-dark bg-cover bg-center h-[90vh] flex items-center justify-center" style="background-image: url('https://placehold.co/1200x800/C1272D/FAF9F6?text=Howrah+Bridge+at+Dusk');">
+            <!-- Overlay for visual effect -->
+            <div class="absolute inset-0 bg-bn-dark opacity-60"></div>
+            <div class="relative z-10 text-center px-4">
+                <h1 class="text-4xl sm:text-7xl font-extrabold text-bn-gold leading-tight drop-shadow-lg">
+                    Aamar Sonar Bangla
+                </h1>
+                <h2 class="mt-2 text-2xl sm:text-4xl font-light text-bn-white drop-shadow-md">
+                    The Land of Rosogolla, Rabindra Sangeet, and Revolution
+                </h2>
+                <a href="#kolkata" class="mt-8 inline-block px-10 py-3 text-lg font-semibold text-bn-dark bg-bn-gold rounded-full shadow-2xl hover:bg-yellow-400 transform hover:scale-105 transition duration-300 ease-in-out">
+                    Discover Kolkata
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Kolkata: The City of Joy -->
+        <section id="kolkata" class="py-16 md:py-24 bg-bn-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-bn-red font-semibold uppercase text-sm">Intellectual Hub</span>
+                    <h2 class="text-4xl font-bold text-bn-dark mt-2">📚 Kolkata: The Cultural Capital</h2>
+                    <p class="mt-4 text-gray-600 max-w-3xl mx-auto">
+                        Kolkata, the former capital of British India, remains the beating heart of the Bengali renaissance—a city of poets, tram cars, and colonial-era charm.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <!-- Victoria Memorial -->
+                    <div class="bg-white rounded-xl shadow-xl p-6 border-b-4 border-bn-gold">
+                        <div class="text-5xl text-bn-red mb-3">🏰</div>
+                        <h3 class="text-xl font-bold text-bn-dark">Victoria Memorial</h3>
+                        <p class="mt-2 text-gray-700">An imposing marble structure built in memory of Queen Victoria, now a museum and popular tourist landmark.</p>
+                    </div>
+
+                    <!-- Howrah Bridge -->
+                    <div class="bg-white rounded-xl shadow-xl p-6 border-b-4 border-bn-gold">
+                        <div class="text-5xl text-bn-red mb-3">🌉</div>
+                        <h3 class="text-xl font-bold text-bn-dark">Howrah Bridge</h3>
+                        <p class="mt-2 text-gray-700">The iconic cantilever bridge over the Hooghly River, a gateway to the city and an architectural marvel.</p>
+                    </div>
+
+                    <!-- Books & Adda -->
+                    <div class="bg-white rounded-xl shadow-xl p-6 border-b-4 border-bn-gold">
+                        <div class="text-5xl text-bn-red mb-3">☕</div>
+                        <h3 class="text-xl font-bold text-bn-dark">Literature and 'Adda'</h3>
+                        <p class="mt-2 text-gray-700">The city is synonymous with intellectual debate ('Adda') and is the birthplace of Nobel laureate Rabindranath Tagore.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Culture Section: Durga Puja -->
+        <section id="culture" class="py-16 md:py-24 bg-bn-red text-bn-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-bn-gold font-semibold uppercase text-sm">UNESCO Heritage</span>
+                    <h2 class="text-4xl font-bold text-bn-white mt-2">🔱 Durga Puja: The Great Festival</h2>
+                    <p class="mt-4 text-gray-300 max-w-3xl mx-auto">
+                        Durga Puja, celebrating the victory of Goddess Durga over the buffalo demon Mahishasura, is the most important festival, recognized as Intangible Cultural Heritage by UNESCO.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <!-- Text Content -->
+                    <div class="p-6 bg-bn-dark/70 rounded-xl shadow-2xl">
+                        <h3 class="text-2xl font-bold text-bn-gold">The Art of the Pandal</h3>
+                        <p class="mt-4 text-gray-200">The festival is famous for its elaborate artistic installations, or **pandals**, which are temporary temples often modeled after real structures or abstract designs. Entire communities spend months preparing for this artistic extravaganza.</p>
+                        <p class="mt-4 text-gray-200">The culmination of the 5-day festival involves the immersion of the idol in the river, symbolizing the Goddess's return to her heavenly abode, an event known as **Bhashan**.</p>
+                        <ul class="list-disc pl-5 mt-4 text-bn-gold font-semibold">
+                            <li>Famous for **Shankha** (conch shell) blowing.</li>
+                            <li>Traditional dance is **Dhunuchi Naach** (a dance with smoking incense pots).</li>
+                        </ul>
+                    </div>
+                    <!-- Image Placeholder -->
+                    <div class="bg-bn-white rounded-xl shadow-2xl overflow-hidden">
+                        <img src="https://placehold.co/600x400/C1272D/FFD700?text=Durga+Puja+Pandal" alt="Durga Puja Pandal" class="w-full h-72 object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Nature Section: Sunderbans -->
+        <section id="nature" class="py-16 md:py-24 bg-bn-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-bn-red font-semibold uppercase text-sm">Untamed Beauty</span>
+                    <h2 class="text-4xl font-bold text-bn-dark mt-2">🐅 Sunderbans: Land of the Royal Bengal Tiger</h2>
+                    <p class="mt-4 text-gray-600 max-w-3xl mx-auto">
+                        A UNESCO World Heritage Site, the Sunderbans is the world's largest mangrove forest, shared with Bangladesh, and home to one of the most magnificent creatures on Earth.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Feature 1: The Tiger -->
+                    <div class="bg-gray-100 rounded-xl p-6 text-center shadow-md hover:shadow-xl transition duration-300">
+                        <div class="text-5xl text-bn-red mb-3">🐯</div>
+                        <h3 class="text-xl font-bold">Royal Bengal Tiger</h3>
+                        <p class="mt-2 text-gray-700">The only place in the world where tigers are adapted to living in the mangrove environment, often swimming in the brackish waters.</p>
+                    </div>
+
+                    <!-- Feature 2: Mangroves -->
+                    <div class="bg-gray-100 rounded-xl p-6 text-center shadow-md hover:shadow-xl transition duration-300">
+                        <div class="text-5xl text-bn-red mb-3">🌿</div>
+                        <h3 class="text-xl font-bold">Mangrove Ecosystem</h3>
+                        <p class="mt-2 text-gray-700">A crucial tidal forest ecosystem that protects the mainland from cyclones and supports diverse marine life.</p>
+                    </div>
+
+                    <!-- Feature 3: Deltaic Region -->
+                    <div class="bg-gray-100 rounded-xl p-6 text-center shadow-md hover:shadow-xl transition duration-300">
+                        <div class="text-5xl text-bn-red mb-3">🌊</div>
+                        <h3 class="text-xl font-bold">Ganges Delta</h3>
+                        <p class="mt-2 text-gray-700">Formed by the confluence of the Ganges, Brahmaputra, and Meghna rivers, creating an intricate network of waterways.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action/Contact -->
+        <section id="contact" class="py-16 bg-bn-gold">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold text-bn-dark">Jiboner Gaan (The Song of Life) Awaits You</h2>
+                <p class="mt-3 text-xl text-bn-dark/90">Experience the intellectual energy and warm hospitality of Bengal.</p>
+                <a href="#" class="mt-6 inline-block px-10 py-3 text-lg font-bold text-bn-white bg-bn-red rounded-full shadow-lg hover:bg-red-700 transform hover:scale-105 transition duration-300 ease-in-out">
+                    Plan Your Visit
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-bn-dark text-bn-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm">&copy; <span id="current-year-bn"></span> West Bengal Tourism. Joy Bangla!</p>
+            <div class="mt-4 space-x-4 text-sm">
+                <a href="#" class="hover:text-bn-gold transition duration-150">Cultural Archives</a>
+                <a href="#" class="hover:text-bn-gold transition duration-150">Sweet Dishes (Mishti)</a>
+                <a href="#" class="hover:text-bn-gold transition duration-150">Connect</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu and Year -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcons = mobileMenuButton.querySelectorAll('svg');
+
+            // 1. Toggle Mobile Menu
+            mobileMenuButton.addEventListener('click', () => {
+                const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true' || false;
+
+                // Toggle state
+                mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+
+                // Toggle visibility
+                if (isExpanded) {
+                    mobileMenu.classList.add('hidden');
+                    menuIcons[0].classList.remove('hidden'); // Show menu icon
+                    menuIcons[1].classList.add('hidden'); // Hide X icon
+                } else {
+                    mobileMenu.classList.remove('hidden');
+                    menuIcons[0].classList.add('hidden'); // Hide menu icon
+                    menuIcons[1].classList.remove('hidden'); // Show X icon
+                }
+            });
+
+            // Close mobile menu when a link is clicked
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuButton.setAttribute('aria-expanded', 'false');
+                    menuIcons[0].classList.remove('hidden');
+                    menuIcons[1].classList.add('hidden');
+                });
+            });
+
+            // 2. Set Current Year in Footer
+            const currentYearElement = document.getElementById('current-year-bn');
+            if (currentYearElement) {
+                currentYearElement.textContent = new Date().getFullYear();
+            }
+        });
+    </script>
+</body>
+</html>

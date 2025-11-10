@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andhra Pradesh: The Coast of Culture and Opportunity</title>
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar styling for aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #007FFF; /* AP Primary Blue */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0066cc;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ap-blue': '#007FFF', // Vibrant Blue (Primary: Coast/Modernity)
+                        'ap-gold': '#FFC72C', // Sun Gold/Yellow (Accent: Culture/Energy)
+                        'ap-green': '#38761D', // Deep Green (Nature/Agriculture)
+                        'ap-dark': '#333333', // Dark text color
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-ap-dark">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 shadow-lg bg-white/95 backdrop-blur-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo/Brand -->
+                <a href="#home" class="flex-shrink-0 flex items-center">
+                    <span class="text-3xl font-extrabold text-ap-gold tracking-tight">A</span>
+                    <span class="text-xl font-semibold text-ap-dark ml-1">NDHRA PRADESH</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-6">
+                        <a href="#heritage" class="text-gray-600 hover:text-ap-gold px-3 py-2 rounded-md text-sm font-medium transition duration-150">Culture</a>
+                        <a href="#innovation" class="text-gray-600 hover:text-ap-gold px-3 py-2 rounded-md text-sm font-medium transition duration-150">Economy</a>
+                        <a href="#nature" class="text-gray-600 hover:text-ap-gold px-3 py-2 rounded-md text-sm font-medium transition duration-150">Coast & Nature</a>
+                        <a href="#contact" class="bg-ap-gold hover:bg-yellow-500 text-ap-dark px-4 py-2 rounded-full text-sm font-medium shadow-md transition duration-300">Plan Your Visit</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-500 hover:text-ap-blue hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-ap-blue transition duration-150" aria-controls="mobile-menu" aria-expanded="false">
+                        <!-- Heroicon name: menu -->
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                        <!-- Heroicon name: x -->
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#heritage" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium transition duration-150">Culture</a>
+                <a href="#innovation" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium transition duration-150">Economy</a>
+                <a href="#nature" class="text-gray-700 hover:bg-gray-50 block px-3 py-2 rounded-md text-base font-medium transition duration-150">Coast & Nature</a>
+                <a href="#contact" class="bg-ap-gold text-ap-dark block px-3 py-2 rounded-md text-base font-medium mt-2 text-center transition duration-300">Plan Your Visit</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="home" class="relative bg-cover bg-center h-[70vh] flex items-center justify-center" style="background-image: url('https://placehold.co/1200x800/007FFF/FFFFFF?text=AP+Coast+and+Tirupati');">
+            <!-- Overlay for better text readability -->
+            <div class="absolute inset-0 bg-black opacity-40"></div>
+            <div class="relative z-10 text-center px-4">
+                <h1 class="text-4xl sm:text-6xl font-extrabold text-white leading-tight drop-shadow-lg">
+                    Andhra Pradesh: The Coast of Culture and Opportunity
+                </h1>
+                <p class="mt-4 text-xl sm:text-2xl text-gray-200 font-light drop-shadow-md max-w-2xl mx-auto">
+                    Home to ancient temples, the rice bowl of India, and a vast, beautiful coastline.
+                </p>
+                <a href="#heritage" class="mt-8 inline-block px-8 py-3 text-lg font-semibold text-ap-dark bg-ap-gold rounded-full shadow-xl hover:bg-yellow-500 transform hover:scale-105 transition duration-300 ease-in-out">
+                    Discover the Sunrise State
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Heritage & Culture Section -->
+        <section id="heritage" class="py-16 md:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-ap-gold font-semibold uppercase text-sm">Timeless Traditions</span>
+                    <h2 class="text-4xl font-bold text-ap-dark mt-2">🛕 Coastal Temples & Craftsmanship</h2>
+                    <p class="mt-4 text-gray-600 max-w-3xl mx-auto">
+                        Explore the spiritual heartland, the grace of Kuchipudi dance, and world-renowned handicrafts.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1: Tirupati -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-[1.02] transition duration-300 ease-in-out border-t-4 border-ap-blue">
+                        <img src="https://placehold.co/600x400/007FFF/FFFFFF?text=Tirupati" alt="Tirupati Temple" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-ap-blue">Tirumala Temple</h3>
+                            <p class="mt-2 text-gray-600">One of the most visited pilgrimage centers in the world, dedicated to Lord Venkateswara.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Dance & Crafts -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-[1.02] transition duration-300 ease-in-out border-t-4 border-ap-blue">
+                        <img src="https://placehold.co/600x400/007FFF/FFFFFF?text=Kuchipudi+and+Toys" alt="Kuchipudi Dance and Kondapalli Toys" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-ap-blue">Kuchipudi & Kondapalli</h3>
+                            <p class="mt-2 text-gray-600">The classical dance form of Kuchipudi and the vibrant, artistic Kondapalli wooden toys.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Cuisine -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-[1.02] transition duration-300 ease-in-out border-t-4 border-ap-blue">
+                        <img src="https://placehold.co/600x400/007FFF/FFFFFF?text=Pulihora+and+Mirchi" alt="Andhra Cuisine" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-ap-blue">Spicy Coastal Cuisine</h3>
+                            <p class="mt-2 text-gray-600">Savour the fiery Guntur chillies, tangy Pulihora, and fresh seafood from the Bay of Bengal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Innovation & Economy Section -->
+        <section id="innovation" class="py-16 md:py-24 bg-ap-dark text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-ap-green font-semibold uppercase text-sm">Fostering Growth</span>
+                    <h2 class="text-4xl font-bold text-white mt-2">📈 The Sunrise State Economy</h2>
+                    <p class="mt-4 text-gray-300 max-w-3xl mx-auto">
+                        Leveraging its vast coastline for logistics, establishing modern industrial corridors, and driving agriculture.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <!-- Metric 1: Agriculture -->
+                    <div class="p-8 bg-gray-700 rounded-xl shadow-2xl transition duration-300 hover:bg-gray-600">
+                        <div class="text-6xl font-extrabold text-ap-gold">RICE</div>
+                        <h3 class="mt-4 text-xl font-semibold">India's Rice Bowl</h3>
+                        <p class="mt-2 text-gray-300">The Krishna and Godavari delta regions make AP a leader in paddy and aquaculture production.</p>
+                    </div>
+
+                    <!-- Metric 2: Vizag Hub -->
+                    <div class="p-8 bg-gray-700 rounded-xl shadow-2xl transition duration-300 hover:bg-gray-600">
+                        <div class="text-6xl font-extrabold text-ap-gold">VIZAG</div>
+                        <h3 class="mt-4 text-xl font-semibold">The Economic Capital</h3>
+                        <p class="mt-2 text-gray-300">A major port city, driving IT, pharma, steel, and industrial growth in the state.</p>
+                    </div>
+
+                    <!-- Metric 3: Ports & Logistics -->
+                    <div class="p-8 bg-gray-700 rounded-xl shadow-2xl transition duration-300 hover:bg-gray-600">
+                        <div class="text-6xl font-extrabold text-ap-gold">PORTS</div>
+                        <h3 class="mt-4 text-xl font-semibold">Gateway to the East</h3>
+                        <p class="mt-2 text-gray-300">A strong network of major and minor ports facilitating global trade and logistics.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Nature & Wildlife Section -->
+        <section id="nature" class="py-16 md:py-24 bg-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-ap-blue font-semibold uppercase text-sm">Natural Wonders</span>
+                    <h2 class="text-4xl font-bold text-ap-dark mt-2">🌊 Beaches, Hills, and the Godavari</h2>
+                    <p class="mt-4 text-gray-600 max-w-3xl mx-auto">
+                        From pristine beaches to dense forests and serene river deltas, AP offers unparalleled scenic beauty.
+                    </p>
+                </div>
+
+                <!-- Nature Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Item 1: Rushikonda Beach -->
+                    <div class="rounded-xl overflow-hidden shadow-lg group">
+                        <div class="relative h-64">
+                            <img src="https://placehold.co/400x300/007FFF/FFFFFF?text=Rushikonda+Beach" alt="Rushikonda Beach" class="w-full h-full object-cover transition duration-500 ease-in-out group-hover:scale-110">
+                            <div class="absolute inset-0 bg-ap-blue/60 flex items-end p-4 opacity-0 group-hover:opacity-100 transition duration-500">
+                                <span class="text-white text-lg font-semibold">Pristine Rushikonda Beach</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Araku Valley -->
+                    <div class="rounded-xl overflow-hidden shadow-lg group">
+                        <div class="relative h-64">
+                            <img src="https://placehold.co/400x300/38761D/FFFFFF?text=Araku+Valley" alt="Araku Valley" class="w-full h-full object-cover transition duration-500 ease-in-out group-hover:scale-110">
+                            <div class="absolute inset-0 bg-ap-green/60 flex items-end p-4 opacity-0 group-hover:opacity-100 transition duration-500">
+                                <span class="text-white text-lg font-semibold">Scenic Araku Valley (Eastern Ghats)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Pulicat Lake -->
+                    <div class="rounded-xl overflow-hidden shadow-lg group">
+                        <div class="relative h-64">
+                            <img src="https://placehold.co/400x300/007FFF/FFFFFF?text=Pulicat+Lake" alt="Pulicat Lake" class="w-full h-full object-cover transition duration-500 ease-in-out group-hover:scale-110">
+                            <div class="absolute inset-0 bg-ap-blue/60 flex items-end p-4 opacity-0 group-hover:opacity-100 transition duration-500">
+                                <span class="text-white text-lg font-semibold">Pulicat Lake Bird Sanctuary</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 4: Godavari River -->
+                    <div class="rounded-xl overflow-hidden shadow-lg group">
+                        <div class="relative h-64">
+                            <img src="https://placehold.co/400x300/38761D/FFFFFF?text=Godavari+River" alt="Godavari River Delta" class="w-full h-full object-cover transition duration-500 ease-in-out group-hover:scale-110">
+                            <div class="absolute inset-0 bg-ap-green/60 flex items-end p-4 opacity-0 group-hover:opacity-100 transition duration-500">
+                                <span class="text-white text-lg font-semibold">The Mighty Godavari Delta</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action/Contact -->
+        <section id="contact" class="py-16 bg-ap-gold">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold text-ap-dark">Plan Your Trip to the Coast!</h2>
+                <p class="mt-3 text-xl text-ap-dark/90">Experience the rich culture and stunning nature of Andhra Pradesh.</p>
+                <a href="#" class="mt-6 inline-block px-10 py-3 text-lg font-bold text-white bg-ap-blue rounded-full shadow-lg hover:bg-blue-700 transform hover:scale-105 transition duration-300 ease-in-out">
+                    Connect with Tourism
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-ap-blue text-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm">&copy; <span id="current-year-ap"></span> Andhra Pradesh State Portal. All rights reserved.</p>
+            <div class="mt-4 space-x-4 text-sm">
+                <a href="#" class="hover:text-ap-gold transition duration-150">Privacy Policy</a>
+                <a href="#" class="hover:text-ap-gold transition duration-150">Terms of Use</a>
+                <a href="#" class="hover:text-ap-gold transition duration-150">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu and Year -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // 1. Toggle Mobile Menu
+            mobileMenuButton.addEventListener('click', () => {
+                const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true' || false;
+                
+                // Toggle state
+                mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+                
+                // Toggle visibility
+                if (isExpanded) {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuButton.children[0].classList.remove('hidden'); // Show menu icon
+                    mobileMenuButton.children[1].classList.add('hidden'); // Hide X icon
+                } else {
+                    mobileMenu.classList.remove('hidden');
+                    mobileMenuButton.children[0].classList.add('hidden'); // Hide menu icon
+                    mobileMenuButton.children[1].classList.remove('hidden'); // Show X icon
+                }
+            });
+
+            // Close mobile menu when a link is clicked (for smoother navigation)
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuButton.setAttribute('aria-expanded', 'false');
+                    mobileMenuButton.children[0].classList.remove('hidden');
+                    mobileMenuButton.children[1].classList.add('hidden');
+                });
+            });
+
+
+            // 2. Set Current Year in Footer
+            const currentYearElement = document.getElementById('current-year-ap');
+            if (currentYearElement) {
+                currentYearElement.textContent = new Date().getFullYear();
+            }
+        });
+    </script>
+</body>
+</html>
